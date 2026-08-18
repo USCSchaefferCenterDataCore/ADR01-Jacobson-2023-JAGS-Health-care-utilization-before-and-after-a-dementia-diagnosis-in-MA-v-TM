@@ -1,0 +1,16 @@
+
+bene_id  bcarrier2015  dme2015  hha2015  hospice2015  nclaimtypes  has_any_claim
+-------  ------------  -------  -------  -----------  -----------  -------------
+SYN0001             1        0        0            0            1              1
+SYN0002             1        1        0            0            2              1
+SYN0003             0        0        1            0            1              1
+SYN0004             1        0        0            1            2              1
+SYN0005             0        1        0            0            1              1
+SYN0006             1        1        1            1            4              1
+
+                                                                  The FREQ Procedure
+
+                                           Cumulative    Cumulative
+has_any_claim    Frequency    Percent     Frequency      Percent
+----------------------------------------------------------------------
+1                        6    100.00            6       100.00

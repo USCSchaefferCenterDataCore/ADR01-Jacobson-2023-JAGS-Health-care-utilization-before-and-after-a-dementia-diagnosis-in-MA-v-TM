@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-18T06:55:00Z",
+  "_captured_run_id": "r_f78c26d4f1d6478891a55153009c9bed",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote cc_codes (16 rows, 4 columns).",
+    "NOTE: Wrote cc_codes1 (12 rows, 4 columns).",
+    "NOTE: Wrote cc_codes2 (2 rows, 7 columns).",
+    "NOTE: PROC PRINT completed: 2 observations printed, 3 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

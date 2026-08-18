@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-18T06:40:00Z",
+  "_captured_run_id": "r_9549fb16723a4beba8909d3ceab0f8e5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote work.roster (6 rows, 5 columns).",
+    "NOTE: Wrote work.claimflags (6 rows, 7 columns).",
+    "NOTE: PROC PRINT completed: 6 observations printed, 7 variables",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

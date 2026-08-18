@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_clmids_listv",
+  "source_file": "sample/clmids.sas",
+  "source_blob_sha": "37a3e5effe4e06abc97ea698cd7d5cd815e20020",
+  "source_commit": "f761aef3da7836da740a514e3fc640b223c73dcf",
+  "notes": "clmids.sas defines %listv(), a token-list expansion macro used to build prefixed/suffixed variable lists (e.g. claim-type indicator flags) for KEEP/SET statements throughout the repo's claim-processing pipeline; the file itself only calls it inside %oneyear(), which needs %include \"../header.sas\" and years of real Medicare claim libraries. This bundle copies %listv unchanged and writes a small caller that exercises it exactly as clmids.sas does - expanding a claim-type list into a variable list - against a fabricated 6-row roster of bene_id + 0/1 claim-type flags (no real beneficiary or claims data)."
+}

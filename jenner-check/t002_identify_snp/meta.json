@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_identify_snp",
+  "source_file": "sensitivity/identify_SNP.sas",
+  "source_blob_sha": "a709967f993cb5017ab8bb1785e44bf7f4ed0d1d",
+  "source_commit": "f761aef3da7836da740a514e3fc640b223c73dcf",
+  "notes": "The %snp macro expands Part C/Part D enrollment fields into a monthly bene-level table, joins to a plan-characteristics extract to flag SNP plan-months, and sums SNP months per beneficiary via PROC MEANS; mbsf.mbsf_abcd_2015 and pdch2015.plan_char_2015_extract (real restricted CMS Medicare beneficiary/plan files) were replaced with two fully fabricated DATALINES datasets - 10 synthetic bene_id values (SYN0001-SYN0010) with made-up Part D contract/plan ids and death dates, and 3 made-up plan/snp_type rows - no real beneficiary or plan data. The source loops 2015-2018; this bundle runs the identical macro body for one year (2015) since each year iteration is the same code path."
+}

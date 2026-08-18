@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_get_codes_arthglau",
+  "source_file": "build/get_codes_arthglau.sas",
+  "source_blob_sha": "97c397353f9e7c32d4e6ecfc63f451766dfdf764",
+  "source_commit": "f761aef3da7836da740a514e3fc640b223c73dcf",
+  "notes": "Reads a chronic-conditions code list and reshapes arthritis/glaucoma ICD9/ICD10/HCPCS codes into concatenated macro-variable code lists via a retain/catx DATA step pattern; the repo's &rootpath. infile of CC_Codes.csv was replaced with an inline DATALINES sample of the same 4-column shape (16 rows of fabricated-but-realistic public ICD9/ICD10/HCPCS diagnosis codes - no patient data, these are standard published condition-code definitions); a trailing PROC PRINT was added since the original only builds macro variables silently. Inline DATALINES were used (rather than a shipped input/ CSV) so the bundle stays self-contained under the runner's script-only upload."
+}

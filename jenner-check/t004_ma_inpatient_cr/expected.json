@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-18T06:55:00Z",
+  "_captured_run_id": "r_3f6e68302cdc4f7fa677a2628de709bc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table work.mainpatient_15 created.",
+    "NOTE: Table work.mainpatient_16 created.",
+    "NOTE: Wrote work.mainpatient1516 (18 rows, 4 columns).",
+    "NOTE: PROC PRINT completed: 17 observations printed, 3 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

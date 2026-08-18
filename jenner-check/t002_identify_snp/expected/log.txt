@@ -1,0 +1,105 @@
+NOTE: Option OBS changed to 100.
+NOTE: Option TITLE changed to MA/FFS - Exclude SNP.
+NOTE: Option COMPRESS changed to YES.
+NOTE: Option LS changed to 150.
+NOTE: Option PS changed to 200.
+NOTE: Option ERRORS changed to 5.
+NOTE: Option MERGENOBY changed to WARN.
+NOTE: Option VARLENCHK changed to ERROR.
+NOTE: Option DKRICOND changed to ERROR.
+NOTE: Option DKROCOND changed to ERROR.
+NOTE: Option MSGLEVEL changed to I.
+NOTE: DATA mbsf_abcd_2015
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: Read 10 rows from DATALINES.
+NOTE: Wrote mbsf_abcd_2015 (10 rows, 26 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA plan_char_2015_extract
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: Read 3 rows from DATALINES.
+NOTE: Wrote plan_char_2015_extract (3 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MPRINT(SNP):   data mbsf2015;
+MPRINT(SNP):   set mbsf_abcd_2015 (keep=bene_id bene_death_dt ptd_cntrct_id_01-ptd_cntrct_id_12 ptd_pbp_id_01-ptd_pbp_id_12);
+MPRINT(SNP):   year=2015;
+MPRINT(SNP):   array ptd [*] ptd_cntrct_id_01-ptd_cntrct_id_12;
+MPRINT(SNP):   array pln [*] ptd_pbp_id_01-ptd_pbp_id_12;
+MPRINT(SNP):   death_yr=year(bene_death_dt);
+MPRINT(SNP):   death_mo=month(bene_death_dt);
+MPRINT(SNP):   if death_mo=. then death_mo=12;
+MPRINT(SNP):   do mo=1 to min(death_mo,12);
+MPRINT(SNP):   month=mo;
+MPRINT(SNP):   contract_id=ptd[mo];
+MPRINT(SNP):   plan_id=pln[mo];
+MPRINT(SNP):   output;
+MPRINT(SNP):   end;
+MPRINT(SNP):   keep bene_id year month contract_id plan_id;
+MPRINT(SNP):   run;
+MPRINT(SNP):   proc sql;
+MPRINT(SNP):   create table mbsfsnp2015 as
+MPRINT(SNP):   select m.*, p.snp_type, (p.plan_id ne "") as inptd
+MPRINT(SNP):   from mbsf2015 as m left join plan_char_2015_extract as p
+MPRINT(SNP):   on m.contract_id=p.contract_id and m.plan_id=p.plan_id;
+MPRINT(SNP):   quit;
+MPRINT(SNP):   * Checks;
+MPRINT(SNP):   proc freq data=mbsfsnp2015;
+MPRINT(SNP):   table inptd;
+MPRINT(SNP):   run;
+MPRINT(SNP):   data mbsfsnp2015_1;
+MPRINT(SNP):   set mbsfsnp2015;
+MPRINT(SNP):   if snp_type not in("","0") then snp=1;
+MPRINT(SNP):   run;
+MPRINT(SNP):   proc means data=mbsfsnp2015_1 noprint nway;
+MPRINT(SNP):   class bene_id;
+MPRINT(SNP):   output out=benesnp2015 (drop=_type_ rename=(_freq_=totalmo)) sum(snp)=snpmo;
+MPRINT(SNP):   run;
+MPRINT(SNP):   data benesnp2015;
+MPRINT(SNP):   set benesnp2015;
+MPRINT(SNP):   allsnp2015=(snpmo=totalmo);
+MPRINT(SNP):   anysnp2015=(snpmo>0);
+MPRINT(SNP):   drop snpmo totalmo;
+MPRINT(SNP):   run;
+NOTE: DATA mbsf2015
+
+
+NOTE: Read 10 rows from mbsf_abcd_2015.
+NOTE: Wrote mbsf2015 (111 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table mbsfsnp2015 created.
+NOTE: PROC SQL statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: DATA mbsfsnp2015_1
+
+
+NOTE: Read 100 rows from mbsfsnp2015.
+NOTE: Wrote mbsfsnp2015_1 (100 rows, 8 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset benesnp2015 has 10 observations and 3 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA benesnp2015
+
+
+NOTE: Read 10 rows from benesnp2015.
+NOTE: Wrote benesnp2015 (10 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=benesnp2015
+
+NOTE: PROC PRINT completed: 10 observations printed, 3 variables
