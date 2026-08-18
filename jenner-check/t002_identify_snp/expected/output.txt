@@ -1,0 +1,27 @@
+MA/FFS - Exclude SNP
+
+MA/FFS - Exclude SNP
+
+                                                                  The FREQ Procedure
+
+                                   Cumulative    Cumulative
+inptd    Frequency    Percent     Frequency      Percent
+--------------------------------------------------------------
+0               85     85.00           85        85.00
+1               15     15.00          100       100.00
+MA/FFS - Exclude SNP
+
+
+bene_id  allsnp2015  anysnp2015
+-------  ----------  ----------
+SYN0001           0           0
+SYN0002           0           0
+SYN0003           0           0
+SYN0004           0           0
+SYN0005           0           0
+SYN0006           0           0
+SYN0007           1           1
+SYN0008           0           0
+SYN0009           0           0
+SYN0010           0           0
+

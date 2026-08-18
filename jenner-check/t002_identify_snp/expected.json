@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-18T06:40:00Z",
+  "_captured_run_id": "r_365489c8433d43ccba0cb82e71bc802d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote mbsf2015 (111 rows, 5 columns).",
+    "NOTE: Table mbsfsnp2015 created.",
+    "NOTE: Output dataset benesnp2015 has 10 observations and 3 variables.",
+    "NOTE: PROC PRINT completed: 10 observations printed, 3 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

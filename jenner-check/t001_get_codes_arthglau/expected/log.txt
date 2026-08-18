@@ -1,0 +1,45 @@
+NOTE: Option OBS changed to 100.
+NOTE: Option TITLE changed to MA FFS Pilot.
+NOTE: Option COMPRESS changed to YES.
+NOTE: Option LS changed to 150.
+NOTE: Option PS changed to 200.
+NOTE: Option ERRORS changed to 5.
+NOTE: Option MERGENOBY changed to WARN.
+NOTE: Option VARLENCHK changed to WARN.
+NOTE: Option DKRICOND changed to ERROR.
+NOTE: Option DKROCOND changed to ERROR.
+NOTE: Option MSGLEVEL changed to I.
+NOTE: Option OBS changed to MAX.
+NOTE: DATA cc_codes
+
+NOTE: Processing inline DATALINES (16 lines)
+
+NOTE: Read 16 rows from DATALINES.
+NOTE: Wrote cc_codes (16 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA cc_codes1
+
+
+NOTE: Read 16 rows from cc_codes.
+NOTE: Wrote cc_codes1 (12 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=cc_codes1
+
+NOTE: Read 12 rows from cc_codes1.
+NOTE: Wrote cc_codes1 (12 rows, 4 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA cc_codes2
+
+
+NOTE: Read 12 rows from cc_codes1.
+NOTE: Wrote cc_codes2 (2 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=cc_codes2
+
+NOTE: PROC PRINT completed: 2 observations printed, 3 variables

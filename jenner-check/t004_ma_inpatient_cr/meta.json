@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_ma_inpatient_cr",
+  "source_file": "build/ma_inpatient_cr.sas",
+  "source_blob_sha": "0449991f8761390d3b8e6de6d106fd5f16157815",
+  "source_commit": "f761aef3da7836da740a514e3fc640b223c73dcf",
+  "notes": "Pulls unique inpatient visits per beneficiary-month via a PROC SQL distinct/group-by over inpatient encounter claims for a range of years, then sums monthly inpatient counts with PROC MEANS; enrfpl15.ip_base_enc / enrfpl16.ip_base_enc (real restricted MA encounter claims) were replaced with two inline DATALINES rosters of the same shape (bene_id, clm_thru_dt, org_npi) - 10 synthetic bene_id values, made-up claim-thru dates, made-up provider NPIs, no real beneficiary or claims data. The source loops 2015-2018 across four libraries; this bundle runs the identical PROC SQL + PROC MEANS logic for two years. Inline DATALINES were used (rather than shipped input/ CSVs) so the bundle stays self-contained under the runner's script-only upload."
+}
